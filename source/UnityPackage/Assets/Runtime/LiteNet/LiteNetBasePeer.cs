@@ -38,9 +38,7 @@ namespace Fenrir.Multiplayer.LiteNet
         /// </summary>
         public int RoundTripTime => NetPeer?.RoundTripTime ?? 0;
 
-        /// <summary>
-        /// MTU
-        /// </summary>
+        /// <inheritdoc cref="IPeer.Mtu"/>
         public int Mtu => NetPeer?.Mtu ?? 0;
 
         /// <summary>
@@ -79,7 +77,7 @@ namespace Fenrir.Multiplayer.LiteNet
             try
             {
                 MessageWriter.WriteMessage(byteStreamWriter, messageWrapper);
-                NetPeer.Send(byteStreamWriter.Bytes, messageWrapper.Channel, (DeliveryMethod)messageWrapper.DeliveryMethod);
+                NetPeer.Send(byteStreamWriter.Bytes, 0, byteStreamWriter.Length, messageWrapper.Channel, (DeliveryMethod)messageWrapper.DeliveryMethod);
             }
             finally
             {
