@@ -110,6 +110,34 @@ else
 
 Please check out [TicTacToe](https://github.com/FenrirServer/Examples-TicTacToe/) repository for more examples!
 
+# About this fork
+
+`zaparker/main` is the main branch of this fork: upstream `master` plus our changes that are not merged upstream. `master` only mirrors upstream.
+
+**Changes**
+
+- Make each fix on its own branch off `master`, without version changes, so that it can be offered upstream. Then merge it into `zaparker/main`.
+- When upstream moves, update `master` and merge it into `zaparker/main`.
+
+**Versions**
+
+Versions are changed only on `zaparker/main`. `N` starts at 1 for each upstream version, and is the same in both files:
+
+| File | Format | Example |
+| --- | --- | --- |
+| `source/Fenrir.Multiplayer/Fenrir.Multiplayer.csproj` (NuGet) | `<upstream version>.N` | `1.0.27.1` |
+| `source/UnityPackage/Assets/package.json` (Unity) | `<upstream version>-mecha.N` | `1.0.27-mecha.1` |
+
+Increase `N` for every change that a consumer picks up. Never reuse a version, because NuGet caches packages by version. The NuGet version has no `-mecha` suffix because a stable package can not depend on a prerelease one.
+
+**Packing**
+
+Run in `source`:
+
+```
+dotnet pack Fenrir.Multiplayer -c Release -p:GeneratePackageOnBuild=false -o <local feed>
+```
+
 # Contributing
 
 For problems with this library, please open a GitHub issue or a pull-request. 
