@@ -130,13 +130,12 @@ Versions are changed only on `zaparker/main`. `N` starts at 1 for each upstream 
 
 Increase `N` for every change that a consumer picks up. Never reuse a version, because NuGet caches packages by version. The NuGet version has no `-mecha` suffix because a stable package can not depend on a prerelease one.
 
-**Packing**
+**Using the fork from sibling repositories**
 
-Run in `source`:
+Clone this repository as `Fenrir.Multiplayer`, next to the repositories that use it, and check out `zaparker/main`.
 
-```
-dotnet pack Fenrir.Multiplayer -c Release -p:GeneratePackageOnBuild=false -o <local feed>
-```
+- **NuGet:** `tools/pack-local.sh` packs the current version into `dist/nuget`, which the other repositories use as a package source. `csharp-game-libs` runs it before restore when the version it pins is missing.
+- **Unity:** reference `source/UnityPackage/Assets` with a relative `file:` path. Unity reads the source directly, so a change without a new version can leave the client and server on different code.
 
 # Contributing
 

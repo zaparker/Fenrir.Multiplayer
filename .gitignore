@@ -30,3 +30,5 @@ msbuild.wrn
 
 # Visual Studio 2015
 .vs/
+# Local NuGet feed, see tools/pack-local.sh
+/dist/
